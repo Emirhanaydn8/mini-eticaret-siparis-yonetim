@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini E-Ticaret | Sipariş Yönetim Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo"><div class="logo-icon">🛒</div><span>MiniShop</span></div>
+            <nav class="nav">
+                <button class="nav-btn active" data-page="products" id="nav-products">📦 Ürünler</button>
+                <button class="nav-btn" data-page="cart" id="nav-cart">🛒 Sepet <span class="cart-badge" id="cart-badge">0</span></button>
+                <button class="nav-btn" data-page="orders" id="nav-orders">📋 Siparişler</button>
+            </nav>
+            <div class="user-select">
+                <label for="user-selector">Kullanıcı:</label>
+                <select id="user-selector">
+                    <option value="1">Ali Yılmaz</option>
+                    <option value="2">Ayşe Kaya</option>
+                </select>
+            </div>
+        </div>
+    </header>
+    <div class="toast-container" id="toast-container"></div>
+    <main class="main container">
+        <section class="page active" id="page-products">
+            <div class="page-header"><h1>Ürünlerimiz</h1><p>Kaliteli ürünleri keşfedin ve sepetinize ekleyin</p></div>
+            <div class="products-grid" id="products-grid"></div>
+        </section>
+        <section class="page" id="page-cart">
+            <div class="page-header"><h1>Sepetim</h1><p>Sepetinizdeki ürünleri kontrol edin</p></div>
+            <div class="cart-content">
+                <div class="cart-items" id="cart-items"></div>
+                <div class="cart-summary" id="cart-summary">
+                    <div class="summary-card">
+                        <h3>Sipariş Özeti</h3>
+                        <div class="summary-row"><span>Ürün Sayısı</span><span id="summary-count">0</span></div>
+                        <div class="summary-row total"><span>Toplam</span><span id="summary-total">₺0.00</span></div>
+                        <button class="btn btn-primary btn-lg" id="btn-create-order" disabled>Sipariş Ver</button>
+                        <p class="payment-note">⚠️ ₺1000+ siparişlerde ödeme reddedilir</p>
+                    </div>
+                </div>
+            </div>
+            <div class="empty-state" id="cart-empty" style="display:none;">
+                <div class="empty-icon">🛒</div><h2>Sepetiniz Boş</h2>
+                <button class="btn btn-primary" onclick="navigateTo('products')">Ürünlere Git</button>
+            </div>
+        </section>
+        <section class="page" id="page-orders">
+            <div class="page-header"><h1>Siparişlerim</h1><p>Geçmiş siparişlerinizi takip edin</p></div>
+            <div class="orders-list" id="orders-list"></div>
+            <div class="empty-state" id="orders-empty" style="display:none;">
+                <div class="empty-icon">📋</div><h2>Henüz Sipariş Yok</h2>
+                <button class="btn btn-primary" onclick="navigateTo('products')">Alışverişe Başla</button>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container"><p>Yazılım Sınama ve Doğrulama — Mini E-Ticaret Projesi</p></div></footer>
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="order-modal">
+            <div class="modal-header"><h2>Sipariş Detayı</h2><button class="modal-close" id="modal-close">&times;</button></div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
